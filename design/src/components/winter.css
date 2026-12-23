@@ -1,0 +1,146 @@
+.winter-only { display: none; }
+.winter-site {
+  isolation: isolate;
+  min-height: 100svh;
+  --bg-card-top: #142839f5;
+  --bg-card-bot: #0c1827f8;
+  --border-subtle: #9ae9ff26;
+  --bg-input: #081624;
+  --line: #a6dff520;
+}
+.winter-site .winter-only { display: inline; }
+.winter-site .brand-mark { overflow: visible; }
+.winter-sky {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 49% 59% at 12% 6%, #0d655870, transparent),
+    radial-gradient(ellipse 65% 55% at 92% 5%, #30588d73, transparent),
+    radial-gradient(ellipse 70% 39% at 50% 100%, #28727873, transparent),
+    linear-gradient(#081328, #081425 52%, #122d43);
+}
+.snowfall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.winter-forest { position: absolute; bottom: 0; left: 0; width: 100%; height: min(29vh, 23vw); }
+.festoon {
+  position: absolute;
+  top: -6px;
+  width: clamp(260px, 27vw, 530px);
+  overflow: visible;
+}
+.festoon.left { left: -3%; }
+.festoon.right { right: -3%; transform: scaleX(-1); }
+.bulb {
+  filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor);
+  animation: festive-glow 3.5s ease-in-out infinite alternate;
+}
+@keyframes festive-glow { from { opacity: .6; } to { opacity: 1; } }
+.winter-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #b8cadb;
+  background: #101c2a;
+  border: 1px solid #99c0dd47;
+  border-radius: 12px;
+  height: 38px;
+  padding-inline: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.winter-switch:hover { border-color: #9adff4; }
+.winter-switch[aria-checked="true"] {
+  color: #ccf5ff;
+  background: #11354a;
+  border-color: #8adaff69;
+}
+.winter-switch i {
+  width: 26px;
+  height: 15px;
+  border-radius: 20px;
+  background: #5d6d80;
+  padding: 2px;
+}
+.winter-switch i::before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  background: white;
+  transition: transform .2s;
+}
+.winter-switch[aria-checked="true"] i { background: #89e1ff; }
+.winter-switch[aria-checked="true"] i::before { background: #0e2535; transform: translateX(11px); }
+.login { position: relative; padding-block: 88px; }
+.login .winter-switch { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); z-index: 1; }
+.winter-site .login { background: transparent; }
+.winter-site .access { border-color: #b9eeff47; }
+.winter-site .art {
+  background:
+    radial-gradient(ellipse at 47% 44%, #14816b73, transparent 66%),
+    radial-gradient(#c0fff324 1px, transparent 1px) 0 0/21px 21px,
+    linear-gradient(142deg, #082b33, #0a202e);
+}
+.winter-site .dock {
+  background: linear-gradient(120deg, #12323af7, #112037f7);
+  border-color: #a0eaff47;
+}
+.winter-site .metric {
+  background:
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
+    linear-gradient(112deg, #14273af5, #0f1d2cf7);
+  border-color: #bceaff2b;
+}
+.winter-site .stage { border-color: #94d8ff4a; }
+.winter-site .page-title h1 { text-shadow: 0 2px 17px #98edff28; }
+.winter-site .page-title p { color: #c3d5e3; }
+.winter-site .page-title { text-shadow: 0 1px 4px #000a; }
+.dock .winter-switch { padding-inline: 9px; }
+@media (min-width: 971px) and (max-width: 1330px) {
+  .dock { gap: 12px; }
+  .dock .search kbd, .dock .winter-switch i { display: none; }
+  .dock .tools { gap: 6px; }
+  .dock nav { padding-left: 9px; }
+  .dock nav button { padding-inline: 8px; }
+}
+@media (max-width: 970px) {
+  .winter-forest { height: min(26vh, 240px); }
+  .winter-site .dock { top: 22px; }
+  .winter-site .workspace { padding-top: 110px; }
+}
+@media (max-width: 760px) {
+  .winter-site .art { background: none; }
+  .festoon { width: 65%; top: -9px; }
+  .festoon.left { left: -14%; }
+  .festoon.right { right: -14%; }
+  .login .winter-switch { top: 42px; }
+  .login { padding-top: 100px; }
+}
+@media (max-width: 640px) {
+  .dock .winter-switch { width: 34px; height: 34px; padding: 0; border-radius: 10px; }
+  .dock .winter-switch i { display: none; }
+  .dock .brand { gap: 5px; font-size: 14px; }
+  .dock .tools { gap: 5px; }
+  .winter-site .workspace { padding-top: 99px; }
+}
+@media (max-width: 390px) {
+  .dock { gap: 5px; padding-inline: 8px; }
+  .dock .brand { font-size: 13px; }
+  .dock .tools { gap: 3px; }
+  .dock .brand svg { width: 19px; }
+}
+@media (min-width: 971px) and (max-width: 1330px) {
+  .winter-site:has(.dock) .festoon { top: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+  .winter-switch i::before { transition: none; }
+}
+@media print {
+  .winter-sky, .winter-switch { display: none; }
+}

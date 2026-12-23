@@ -1,0 +1,463 @@
+/* Yeni modüller (Bildirim Merkezi, Harita, Karantina, Barkod Okuyucu & Etiket) için mevcut tasarım diline uyumlu stiller */
+
+/* === Bildirim Merkezi === */
+.notif-wrap {
+  position: relative;
+}
+.dock .notif-trigger {
+  position: relative;
+  padding: 0;
+  width: 38px;
+  height: 38px;
+  color: #c2cedb;
+  background: #080b1044;
+}
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #f43f5e;
+  color: #fff;
+  font: 700 10px/18px var(--font-mono);
+  text-align: center;
+  border: 1.5px solid #0d1520;
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.45);
+}
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -40px;
+  width: min(410px, calc(100vw - 24px));
+  max-height: min(76vh, 620px);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #121c29fa, #0c141ffc);
+  border: 1px solid rgba(154, 233, 255, 0.22);
+  z-index: 90;
+}
+.notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.notif-head strong {
+  font-size: 14px;
+  font-family: var(--font-display);
+}
+.notif-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b8c6d8;
+}
+.notif-icon-btn:hover,
+.notif-icon-btn.active {
+  background: rgba(103, 237, 194, 0.14);
+  color: var(--mint);
+  border-color: rgba(103, 237, 194, 0.35);
+}
+.notif-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.notif-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px 12px 6px;
+}
+.notif-tabs button {
+  height: 29px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: #9eb0c4;
+  border: 1px solid transparent;
+  justify-content: center;
+}
+.notif-tabs button[aria-pressed="true"] {
+  background: rgba(103, 237, 194, 0.14);
+  border-color: rgba(103, 237, 194, 0.35);
+  color: var(--mint);
+}
+.notif-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.notif-types button {
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9eb0c4;
+  height: auto;
+}
+.notif-types button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.notif-list {
+  overflow-y: auto;
+  flex: 1;
+  max-height: 410px;
+}
+.notif-item {
+  display: flex;
+  gap: 11px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.notif-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.notif-item.unread {
+  background: rgba(103, 237, 194, 0.045);
+  box-shadow: inset 3px 0 0 var(--mint);
+}
+.notif-item.read {
+  opacity: 0.76;
+}
+.notif-item.resolved {
+  opacity: 0.62;
+}
+.notif-item-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+}
+.notif-sev {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+}
+.notif-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f3f7fb;
+  margin-top: 4px;
+}
+.notif-msg {
+  font-size: 11.5px;
+  color: #a9b8ca;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.notif-read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: #b7c6d8;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  height: auto;
+}
+.notif-read-btn:hover {
+  color: var(--mint);
+  border-color: rgba(103, 237, 194, 0.4);
+}
+.notif-settings {
+  padding: 14px;
+}
+.notif-esik-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* === Modal / Overlay (Scanner, Etiket, Karantina Detay) === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 7, 14, 0.8);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal-card {
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #131f2e, #0c141f);
+  border: 1px solid rgba(154, 233, 255, 0.2);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+}
+.modal-card.wide {
+  width: min(920px, 100%);
+}
+
+/* === Kamera Barkod Tarayıcı === */
+.scanner-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #050911;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.scanner-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scanner-reticle {
+  position: absolute;
+  inset: 14% 12%;
+  border: 2px solid rgba(103, 237, 194, 0.75);
+  border-radius: 14px;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+.scanner-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #67edc2, transparent);
+  box-shadow: 0 0 12px #67edc2;
+  animation: scanSweep 2.1s ease-in-out infinite;
+}
+@keyframes scanSweep {
+  0%, 100% { top: 12%; }
+  50% { top: 86%; }
+}
+
+/* === İnteraktif Türkiye Haritası === */
+.turkey-map-shell {
+  position: relative;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(25, 58, 79, 0.42), rgba(7, 13, 22, 0.92));
+  border: 1px solid rgba(154, 233, 255, 0.16);
+  overflow: hidden;
+  user-select: none;
+}
+.turkey-map-shell.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+.turkey-map-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: block;
+  touch-action: none;
+}
+.turkey-map-shell.fullscreen .turkey-map-svg {
+  flex: 1;
+  min-height: 0;
+}
+.map-province {
+  stroke: #0a1420;
+  stroke-width: 0.7;
+  cursor: pointer;
+  transition: fill 0.18s ease, stroke 0.18s ease, opacity 0.18s ease;
+}
+.map-province:hover,
+.map-province.selected {
+  stroke: #f4faff;
+  stroke-width: 1.7;
+}
+.map-province.dimmed {
+  opacity: 0.25;
+}
+.map-route {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+  stroke-dasharray: 5 5;
+  animation: routeDash 2.6s linear infinite;
+}
+@keyframes routeDash {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  min-width: 190px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(11, 18, 28, 0.94);
+  border: 1px solid rgba(154, 233, 255, 0.28);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  font-size: 11.5px;
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 1040px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* === Karantina Özet Grid === */
+.karantina-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.karantina-kpi {
+  padding: 15px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, var(--bg-card-top), var(--bg-card-bot));
+}
+.karantina-kpi span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.karantina-kpi strong {
+  display: block;
+  font: 650 24px var(--font-mono);
+  margin-top: 6px;
+}
+
+/* === Barkod Etiketi & Yazdırma === */
+.label-card {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label-grid-print {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+@media print {
+  header.dock,
+  .no-print,
+  .winter-sky {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .workspace {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .print-only-area {
+    display: block !important;
+  }
+  .label-card {
+    break-inside: avoid;
+    border: 1px solid #000;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .notif-panel {
+    position: fixed;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 78vh;
+  }
+  .dock .notif-trigger {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* === Dock genişlik uyumu (Harita + Karantina + Bildirim zili) === */
+@media (min-width: 971px) and (max-width: 1460px) {
+  .dock {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .dock nav {
+    padding-left: 8px;
+    gap: 2px;
+  }
+  .dock nav button {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .dock .search kbd,
+  .dock .winter-switch i {
+    display: none;
+  }
+  .dock .tools {
+    gap: 6px;
+  }
+}
+@media (min-width: 971px) and (max-width: 1180px) {
+  .dock nav button svg {
+    display: none;
+  }
+  .dock .primary span {
+    display: none;
+  }
+  .dock .primary {
+    width: 38px;
+    padding: 0;
+  }
+}

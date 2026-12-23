@@ -1,0 +1,26 @@
+# Python önbellek ve sanal ortam
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Ortam değişkenleri ve gizli ayarlar
+.env
+.env.local
+
+# Editör dosyaları
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+Thumbs.db
+.DS_Store
+
+# Frontend bağımlılıkları (derlenmiş design/dist repoda kalır)
+design/node_modules/
+design/.vite/
+.vercel/
+.env.*
+!.env.example

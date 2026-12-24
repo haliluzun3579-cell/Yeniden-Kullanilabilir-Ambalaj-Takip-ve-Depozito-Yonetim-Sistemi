@@ -1,12 +1,11 @@
 """Supabase transaction pooler için istek başına tek işlem."""
-import os
 import hashlib
 import hmac
 from datetime import date
 from decimal import Decimal
 
 import psycopg
-from flask import g, jsonify
+from flask import current_app, g, jsonify
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -46,7 +45,7 @@ def init_app(app):
 
 def _execute(query, args=None):
     if "pg" not in g:
-        g.pg = psycopg.connect(os.environ["DATABASE_URL"], sslmode="require",
+        g.pg = psycopg.connect(current_app.config["DATABASE_URL"], sslmode="require",
                                connect_timeout=8, prepare_threshold=None, row_factory=dict_row)
         g.pg.execute("SET LOCAL search_path TO dongu,pg_catalog")
         g.pg.execute("SET LOCAL TIME ZONE 'Europe/Istanbul'")

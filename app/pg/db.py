@@ -13,6 +13,15 @@ from .fields import ALANLAR
 
 
 def init_app(app):
+    @app.get("/api/ready")
+    def readiness():
+        # Sabit durum kodları kullan. Sunucu adresi, kimlikler ve SQL hata metni gizli kalır.
+        try:
+            _execute("SELECT 1 FROM dongu.kullanicilar LIMIT 0").close()
+        except psycopg.Error as error:
+            return jsonify(ok=False, durum=connection_status(error)), 503
+        return jsonify(ok=True, durum="ready")
+
     @app.after_request
     def finish(response):
         conn = g.pop("pg", None)
@@ -117,3 +126,30 @@ def sql_hata_mesaji(error):
     return {"23505": "Bu kayıt zaten var.", "23503": "İlişkili kayıt bulunamadı.",
             "23514": "Bilgiler kayıt kurallarına uymuyor.",
             "22001": "Girilen metin çok uzun."}.get(error.sqlstate, "Veritabanı işlemi tamamlanamadı.")
+
+
+def connection_status(error):
+    if error.sqlstate in ("42P01", "3F000"):
+        return "schema_missing"
+    if error.sqlstate == "42501":
+        return "schema_access"
+    message = str(error).lower()
+    for pattern, status in (
+        ("tenant or user not found", "pooler_project"),
+        ("authentication failed", "db_auth"),
+        ("invalid password", "db_auth"),
+        ("no password supplied", "db_auth"),
+        ("invalid connection option", "db_url"),
+        ("could not translate host", "dns"),
+        ("name or service not known", "dns"),
+        ("failed to resolve", "dns"),
+        ("network is unreachable", "network"),
+        ("timeout", "timeout"),
+        ("timed out", "timeout"),
+        ("ssl", "tls"),
+        ("max client", "pool_full"),
+        ("circuit breaker", "pool_unavailable"),
+    ):
+        if pattern in message:
+            return status
+    return "db_unavailable"

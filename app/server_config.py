@@ -15,7 +15,7 @@ def server_config():
             return None, None
         # Supabase bağlantı dizesinde bulunabilen Prisma seçeneklerini libpq'ya aktarma.
         query = [(k, v) for k, v in parse_qsl(parts.query)
-                 if k not in ("pgbouncer", "connection_limit", "pool_timeout")]
+                 if k in ("sslmode", "application_name", "channel_binding", "sslrootcert")]
         url = urlunsplit(parts._replace(query=urlencode(query)))
     except ValueError:
         return None, None
